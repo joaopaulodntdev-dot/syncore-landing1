@@ -42,35 +42,9 @@ body {
 }
 
 /* ── NAVBAR ── */
-nav {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1.2rem 6%;
-  background: rgba(6, 12, 26, 0.85);
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border);
-}
-
-.nav-logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-}
-
-.logo-text {
-  font-family: 'Syne', sans-serif;
-  font-size: 1.3rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.logo-text .syn  { color: var(--text); }
-.logo-text .core { color: var(--blue); }
+<a href="#" class="nav-logo" aria-label="Syncore">
+  <img src="assets/images/logo.png" alt="Syncore" height="46'>">
+</a>
 
 .nav-cta {
   background: var(--blue);
