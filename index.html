@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Syncore — Sincronia que constrói o futuro</title>
+  <meta name="description" content="A Syncore desenvolve sites, landing pages, automações com IA e SaaS que transformam sua presença digital em resultados reais.">
+  <meta name="keywords" content="syncore, automação IA, landing page, sites, SaaS, tecnologia">
+  <meta property="og:title" content="Syncore — Sincronia que constrói o futuro">
+  <meta property="og:description" content="Sites, landing pages, automações com IA e SaaS para o seu negócio.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cyan: #00AEEF;
+  --blue: #1A56E8;
+  --dark: #060C1A;
+  --dark2: #0D1526;
+  --dark3: #121E35;
+  --text: #E8EDF7;
+  --muted: #7A8BAF;
+  --card: #0F1A30;
+  --border: rgba(26, 86, 232, 0.2);
+  --glow: rgba(0, 174, 239, 0.15);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--dark);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ── NAVBAR ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 6%;
+  background: rgba(6, 12, 26, 0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.logo-text {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.logo-text .syn  { color: var(--text); }
+.logo-text .core { color: var(--blue); }
+
+.nav-cta {
+  background: var(--blue);
+  color: #ffffff;
+  border: none;
+  padding: 0.6rem 1.4rem;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.nav-cta:hover {
+  background: #0d3fc7;
+  transform: translateY(-1px);
+}
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 7rem 6% 5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(26,86,232,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 80% 80%, rgba(0,174,239,0.1) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(26,86,232,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26,86,232,0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 20%, transparent 100%);
+  pointer-events: none;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(26,86,232,0.12);
+  border: 1px solid rgba(26,86,232,0.3);
+  border-radius: 100px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.8rem;
+  color: var(--cyan);
+  margin-bottom: 1.8rem;
+  letter-spacing: 0.04em;
+  position: relative;
+}
+
+.badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.7); }
+}
+
+.hero-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.4rem;
+  position: relative;
+  max-width: 780px;
+}
+
+.hero-title .accent  { color: var(--cyan); }
+.hero-title .accent2 { color: var(--blue); }
+
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--muted);
+  max-width: 560px;
+  line-height: 1.7;
+  margin-bottom: 2.8rem;
+  font-weight: 300;
+  position: relative;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  position: relative;
+}
+
+.float-shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+  animation: float 8s ease-in-out infinite;
+}
+
+.float-shape.s1 {
+  width: 300px; height: 300px;
+  background: rgba(26,86,232,0.12);
+  top: -80px; left: -60px;
+}
+
+.float-shape.s2 {
+  width: 200px; height: 200px;
+  background: rgba(0,174,239,0.1);
+  bottom: 100px; right: -40px;
+  animation-delay: 3s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%       { transform: translateY(-20px) scale(1.05); }
+}
+
+/* ── BOTÕES ── */
+.btn-primary {
+  background: var(--blue);
+  color: #fff;
+  padding: 0.9rem 2rem;
+  border-radius: 10px;
+  font-weight: 500;
+  font-size: 1rem;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  display: inline-block;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 0 24px rgba(26,86,232,0.35);
+}
+
+.btn-primary:hover {
+  background: #0d3fc7;
+  transform: translateY(-2px);
+  box-shadow: 0 0 36px rgba(26,86,232,0.5);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  padding: 0.9rem 2rem;
+  border-radius: 10px;
+  font-weight: 400;
+  font-size: 1rem;
+  text-decoration: none;
+  display: inline-block;
+  border: 1px solid rgba(255,255,255,0.12);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+}
+
+.btn-secondary:hover {
+  border-color: rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.04);
+  transform: translateY(-2px);
+}
+
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #25d366;
+  color: #fff;
+  padding: 0.9rem 2rem;
+  border-radius: 10px;
+  font-weight: 500;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+  box-shadow: 0 0 24px rgba(37,211,102,0.3);
+}
+
+.btn-whatsapp:hover {
+  background: #1db954;
+  transform: translateY(-2px);
+}
+
+/* ── STATS BAR ── */
+.stats-bar {
+  background: var(--dark2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 2rem 6%;
+  display: flex;
+  justify-content: center;
+  gap: 4rem;
+  flex-wrap: wrap;
+}
+
+.stat-item { text-align: center; }
+
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--cyan);
+  display: block;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ── SEÇÕES ── */
+section { padding: 6rem 6%; }
+
+.section-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 0.7rem;
+  font-weight: 500;
+}
+
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin-bottom: 1rem;
+}
+
+.section-sub {
+  font-size: 1rem;
+  color: var(--muted);
+  max-width: 540px;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+.section-header { margin-bottom: 3.5rem; }
+.section-header.center { text-align: center; }
+.section-header.center .section-sub { margin: 0 auto; }
+
+/* ── SERVIÇOS ── */
+#servicos { background: var(--dark2); }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.service-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem 1.8rem;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--cyan));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.service-card:hover {
+  border-color: rgba(26,86,232,0.5);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+}
+
+.service-card:hover::before { opacity: 1; }
+
+.service-icon {
+  width: 48px;
+  height: 48px;
+  background: rgba(26,86,232,0.12);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.2rem;
+  font-size: 1.4rem;
+}
+
+.service-card h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+.service-card p {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* ── DIFERENCIAIS ── */
+#diferenciais {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.diff-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.diff-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.diff-icon-wrap {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  background: rgba(0,174,239,0.1);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  margin-top: 2px;
+}
+
+.diff-item h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.diff-item p {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.visual-block {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.visual-block::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; right: -40px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(0,174,239,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.vb-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.metric-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.metric-row:last-child { border-bottom: none; }
+.metric-name { font-size: 0.9rem; color: var(--muted); }
+
+.metric-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.metric-up      { color: #34d399; }
+.metric-neutral { color: var(--cyan); }
+
+/* ── CTA ── */
+#cta {
+  background: var(--dark2);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+#cta::before {
+  content: '';
+  position: absolute;
+  top: -60px; left: 50%;
+  transform: translateX(-50%);
+  width: 600px; height: 300px;
+  background: radial-gradient(ellipse, rgba(26,86,232,0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+#cta .section-title { max-width: 600px; margin: 0 auto 1rem; }
+#cta .section-sub { margin: 0 auto 2.5rem; text-align: center; }
+
+.cta-btns {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--dark);
+  border-top: 1px solid var(--border);
+  padding: 2.5rem 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-brand {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.footer-brand .syn  { color: var(--text); }
+.footer-brand .core { color: var(--blue); }
+
+footer p {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* ── ANIMAÇÕES ── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-in:nth-child(2) { transition-delay: 0.1s; }
+.fade-in:nth-child(3) { transition-delay: 0.2s; }
+.fade-in:nth-child(4) { transition-delay: 0.3s; }
+
+/* ── RESPONSIVO ── */
+@media (max-width: 768px) {
+  #diferenciais {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .stats-bar { gap: 2rem; }
+  .hero-btns, .cta-btns {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo" aria-label="Syncore">
+    <span class="logo-text"><span class="syn">syn</span><span class="core">core</span></span>
+  </a>
+  <a
+    href="https://wa.me/5586999698091?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20os%20servi%C3%A7os%20da%20Syncore."
+    class="nav-cta"
+    target="_blank"
+    rel="noopener"
+  >
+    Falar com a gente
+  </a>
+</nav>
+
+<section id="hero" aria-label="Início">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="float-shape s1" aria-hidden="true"></div>
+  <div class="float-shape s2" aria-hidden="true"></div>
+
+  <div class="badge">
+    <div class="badge-dot" aria-hidden="true"></div>
+    Tecnologia &amp; Inteligência Artificial
+  </div>
+
+  <h1 class="hero-title fade-in">
+    Seu negócio em <span class="accent">sincronia</span><br>
+    com o <span class="accent2">futuro digital</span>
+  </h1>
+
+  <p class="hero-sub fade-in">
+    Desenvolvemos sites, landing pages, automações com IA e soluções SaaS
+    que transformam a sua presença digital em resultados reais.
+  </p>
+
+  <div class="hero-btns fade-in">
+    <a
+      href="https://wa.me/5586999698091?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento%20da%20Syncore."
+      class="btn-primary"
+      target="_blank"
+      rel="noopener"
+    >
+      Sua empresa em boas mãos!
+    </a>
+    <a href="#servicos" class="btn-secondary">Ver nossos serviços</a>
+  </div>
+</section>
+
+<div class="stats-bar" role="region" aria-label="Números da Syncore">
+  <div class="stat-item fade-in">
+    <span class="stat-num" data-target="50" data-suffix="+">50+</span>
+    <span class="stat-label">Projetos entregues</span>
+  </div>
+  <div class="stat-item fade-in">
+    <span class="stat-num" data-target="98" data-suffix="%">98%</span>
+    <span class="stat-label">Clientes satisfeitos</span>
+  </div>
+  <div class="stat-item fade-in">
+    <span class="stat-num">3x</span>
+    <span class="stat-label">Mais conversões com IA</span>
+  </div>
+  <div class="stat-item fade-in">
+    <span class="stat-num">24h</span>
+    <span class="stat-label">Suporte disponível</span>
+  </div>
+</div>
+
+<section id="servicos" aria-label="Serviços">
+  <div class="section-header center">
+    <p class="section-label">O que fazemos</p>
+    <h2 class="section-title">Soluções completas em tecnologia</h2>
+    <p class="section-sub">
+      De uma landing page até uma automação com IA, entregamos tudo que
+      o seu negócio precisa para crescer no digital.
+    </p>
+  </div>
+
+  <div class="services-grid">
+    <article class="service-card fade-in">
+      <div class="service-icon" aria-hidden="true">🤖</div>
+      <h3>Automações com IA</h3>
+      <p>Chatbots, fluxos automatizados e integrações inteligentes que economizam tempo e aumentam a produtividade do seu negócio.</p>
+    </article>
+    <article class="service-card fade-in">
+      <div class="service-icon" aria-hidden="true">🚀</div>
+      <h3>Landing Pages</h3>
+      <p>Páginas de alta conversão, desenvolvidas para transformar visitantes do Instagram e redes sociais em clientes reais.</p>
+    </article>
+    <article class="service-card fade-in">
+      <div class="service-icon" aria-hidden="true">🌐</div>
+      <h3>Sites e Web Apps</h3>
+      <p>Sites profissionais, modernos e rápidos. Do portfólio ao sistema completo, com design exclusivo para a sua marca.</p>
+    </article>
+    <article class="service-card fade-in">
+      <div class="service-icon" aria-hidden="true">📦</div>
+      <h3>SaaS Personalizado</h3>
+      <p>Desenvolvemos softwares como serviço sob medida para automatizar processos e criar novas fontes de receita.</p>
+    </article>
+    <article class="service-card fade-in">
+      <div class="service-icon" aria-hidden="true">📊</div>
+      <h3>Dashboards e Analytics</h3>
+      <p>Visualize dados e métricas do seu negócio em tempo real com painéis intuitivos que facilitam a tomada de decisão.</p>
+    </article>
+    <article class="service-card fade-in">
+      <div class="service-icon" aria-hidden="true">⚡</div>
+      <h3>Consultoria Digital</h3>
+      <p>Estratégia tecnológica para o seu negócio. Identificamos oportunidades e entregamos o caminho mais eficiente para o crescimento.</p>
+    </article>
+  </div>
+</section>
+
+<section id="diferenciais" aria-label="Diferenciais">
+  <div>
+    <div class="section-header">
+      <p class="section-label">Por que escolher a Syncore?</p>
+      <h2 class="section-title">Tecnologia que gera resultado de verdade</h2>
+      <p class="section-sub">Não entregamos só código bonito. Entregamos crescimento mensurável.</p>
+    </div>
+    <ul class="diff-list">
+      <li class="diff-item fade-in">
+        <div class="diff-icon-wrap" aria-hidden="true">⚙️</div>
+        <div>
+          <h4>Entregas rápidas e precisas</h4>
+          <p>Projetos com prazos claros e metodologia ágil. Você acompanha cada etapa em tempo real.</p>
+        </div>
+      </li>
+      <li class="diff-item fade-in">
+        <div class="diff-icon-wrap" aria-hidden="true">🎯</div>
+        <div>
+          <h4>Foco em conversão</h4>
+          <p>Cada elemento é pensado para converter. Não criamos páginas bonitas — criamos páginas que vendem.</p>
+        </div>
+      </li>
+      <li class="diff-item fade-in">
+        <div class="diff-icon-wrap" aria-hidden="true">🔗</div>
+        <div>
+          <h4>Integração total com IA</h4>
+          <p>Soluções nativas com inteligência artificial que automatizam atendimento, vendas e processos internos.</p>
+        </div>
+      </li>
+      <li class="diff-item fade-in">
+        <div class="diff-icon-wrap" aria-hidden="true">🛡️</div>
+        <div>
+          <h4>Suporte contínuo</h4>
+          <p>Estamos com você depois da entrega. Suporte ativo para garantir que tudo funcione perfeitamente.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="visual-block fade-in" role="region" aria-label="Resultados médios">
+    <p class="vb-title">Resultados médios dos clientes</p>
+    <div class="metric-row">
+      <span class="metric-name">Taxa de conversão</span>
+      <span class="metric-val metric-up">↑ 312%</span>
+    </div>
+    <div class="metric-row">
+      <span class="metric-name">Tempo de resposta (IA)</span>
+      <span class="metric-val metric-neutral">&lt; 3 segundos</span>
+    </div>
+    <div class="metric-row">
+      <span class="metric-name">Redução de custos operacionais</span>
+      <span class="metric-val metric-up">↓ 60%</span>
+    </div>
+    <div class="metric-row">
+      <span class="metric-name">Satisfação dos clientes</span>
+      <span class="metric-val metric-up">98%</span>
+    </div>
+    <div class="metric-row">
+      <span class="metric-name">Projetos no prazo</span>
+      <span class="metric-val metric-up">100%</span>
+    </div>
+  </div>
+</section>
+
+<section id="cta" aria-label="Entre em contato">
+  <p class="section-label">Pronto para começar?</p>
+  <h2 class="section-title fade-in">
+    Vamos construir o futuro<br>do seu negócio juntos
+  </h2>
+  <p class="section-sub fade-in">
+    Entre em contato agora. A primeira conversa é gratuita e sem compromisso.
+  </p>
+  <div class="cta-btns fade-in">
+    <a
+      href="https://wa.me/5586999698091?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Syncore%20e%20gostaria%20de%20conhecer%20melhor%20os%20servi%C3%A7os."
+      class="btn-whatsapp"
+      target="_blank"
+      rel="noopener"
+      aria-label="Falar com a Syncore no WhatsApp"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+      </svg>
+      Falar no WhatsApp agora
+    </a>
+    <a href="#servicos" class="btn-secondary">Ver nossos serviços</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">
+    <span class="syn">syn</span><span class="core">core</span>
+  </div>
+  <p>Sincronia que constrói o futuro. &copy; 2025 Syncore. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+// Animações de entrada ao rolar
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Contagem animada dos números
+const counters = document.querySelectorAll('.stat-num[data-target]');
+const countObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const target = +el.dataset.target;
+    const suffix = el.dataset.suffix || '';
+    let current = 0;
+    const step = Math.ceil(target / 50);
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = current + suffix;
+      if (current >= target) clearInterval(timer);
+    }, 30);
+    countObserver.unobserve(el);
+  });
+}, { threshold: 0.5 });
+
+counters.forEach(el => countObserver.observe(el));
+
+// Navbar com fundo sólido ao rolar
+window.addEventListener('scroll', () => {
+  document.querySelector('nav').style.background =
+    window.scrollY > 50
+      ? 'rgba(6,12,26,0.98)'
+      : 'rgba(6,12,26,0.85)';
+});
+</script>
+</body>
+</html>
